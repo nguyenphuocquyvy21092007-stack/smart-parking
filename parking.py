@@ -35,7 +35,7 @@ from openpyxl.utils import get_column_letter
 
 
 
-BASE_DIR = Path(r"D:\parking")
+BASE_DIR = Path(__file__).resolve().parent
 
 
 
