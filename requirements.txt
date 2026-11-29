@@ -1,7 +1,7 @@
 streamlit
 ultralytics
 easyocr
-opencv-python-headless
+opencv-python-headless<4.12
 numpy
 pandas
 openpyxl
