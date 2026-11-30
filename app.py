@@ -355,7 +355,7 @@ def analyze_image(
     # Tên file debug
     debug_name = f"web_{datetime.now(VN_TZ):%Y%m%d_%H%M%S_%f}"
 
-    
+    ocr_log = StringIO()
     with redirect_stdout(StringIO()):
         ocr_result = backend.read_plate(
             reader,
