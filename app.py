@@ -14,7 +14,9 @@ from ultralytics import YOLO
 
 import parking as backend
 
+from zoneinfo import ZoneInfo
 
+VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 # =========================================================
 # 1. CẤU HÌNH STREAMLIT
 # =========================================================
@@ -350,8 +352,15 @@ def analyze_image(
     # -----------------------------------------------------
     # BƯỚC 5: NHẬN DIỆN KÝ TỰ BẰNG EASYOCR
     # -----------------------------------------------------
-    debug_name = (
-        f"web_{datetime.now():%Y%m%d_%H%M%S_%f}"
+    # Tên file debug
+    debug_name = f"web_{datetime.now(VN_TZ):%Y%m%d_%H%M%S_%f}"
+
+    # Khi lưu bản ghi
+    backend.save_parking_record(
+        plate=confirmed_plate,
+        vehicle_type=confirmed_type,
+        mode=mode,
+        now=datetime.now(VN_TZ).replace(tzinfo=None)
     )
 
     with redirect_stdout(StringIO()):
