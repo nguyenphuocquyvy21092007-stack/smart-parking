@@ -363,8 +363,6 @@ def analyze_image(
             debug_dir=backend.OUTPUT_DIR,
             image_stem=debug_name
         )
-    st.write("DEBUG ocr_result:", ocr_result)
-    st.code(ocr_log.getvalue() or "(read_plate không in gì)")
     if isinstance(ocr_result, dict):
         plate = backend.format_plate_display(ocr_result.get("plate", "") or "")
         confidence = float(ocr_result.get("confidence", 0.0) or 0.0)
