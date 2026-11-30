@@ -355,14 +355,7 @@ def analyze_image(
     # Tên file debug
     debug_name = f"web_{datetime.now(VN_TZ):%Y%m%d_%H%M%S_%f}"
 
-    # Khi lưu bản ghi
-    backend.save_parking_record(
-        plate=confirmed_plate,
-        vehicle_type=confirmed_type,
-        mode=mode,
-        now=datetime.now(VN_TZ).replace(tzinfo=None)
-    )
-
+    
     with redirect_stdout(StringIO()):
         ocr_result = backend.read_plate(
             reader,
@@ -820,12 +813,15 @@ with st.container(border=True):
                             log_buffer = StringIO()
 
                             with redirect_stdout(log_buffer):
+                                # Khi lưu bản ghi
                                 backend.save_parking_record(
                                     plate=confirmed_plate,
                                     vehicle_type=confirmed_type,
                                     mode=mode,
-                                    now=datetime.now()
+                                    now=datetime.now(VN_TZ).replace(tzinfo=None)
                                 )
+
+                                
 
                             log_text = log_buffer.getvalue()
 
