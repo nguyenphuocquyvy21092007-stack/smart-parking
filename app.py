@@ -901,3 +901,4 @@ st.caption(
     "Lưu ý: Camera hiện tại chụp từng ảnh (snapshot), "
     "Vui lòng kiểm tra biển số trước khi xác nhận ghi nhận."
 )
+
